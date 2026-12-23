@@ -59,15 +59,18 @@ our %mysql_stuff = (
 );
 our %aspace_java_version_compatibility = (
     'v1.0' => "openjdk-8-jre", # covers all versions of archivesspace starting at this version and higher
-    'v3.2' => "openjdk-11-jre"
+    'v3.2' => "openjdk-11-jre", # covers all versions of archivesspace starting at this version and higher
+    'v4.0' => "openjdk-17-jre"
 );
 our %aspace_solr_version_compatibility = (
     'v3.2' => "8.11.3", # covers all versions of archivesspace starting at this version and higher
-    'v4.0' => "9.4.1" # covers all versions of archivesspace starting at this version and higher
+    'v4.0' => "9.4.1", # covers all versions of archivesspace starting at this version and higher
+    'v4.2' => "9.9.0" # covers all versions of archivesspace starting at this version and higher
 );
 our %solr_download_url = (
     '8.11.3' => "https://dlcdn.apache.org/lucene/solr/8.11.3/solr-8.11.3.tgz",
-    '9.4.1' => "https://archive.apache.org/dist/solr/solr/9.4.1/solr-9.4.1.tgz"
+    '9.4.1' => "https://archive.apache.org/dist/solr/solr/9.4.1/solr-9.4.1.tgz",
+    '9.9.0' => "https://archive.apache.org/dist/solr/solr/9.9.0/solr-9.9.0.tgz"
 );
 our $dbHandlerMaster;
 our %app;
@@ -424,7 +427,7 @@ Please enter the test URL");
         reportVars(1,1); #show header, list downwards
         print boxText("If it's not working, try running the DB script inside the container:\ncd /home/archivesspace/archivesspace/scripts && ./setup-database.sh");
         print boxText("If that doesn't work, you might need to manually put the mysql connector jar file inside the container (archivesspace/lib): 
-        curl -Oq https://repo1.maven.org/maven2/mysql/mysql-connector-j/".$env{"MYSQLJ_VERSION"}."/mysql-connector-j-".$env{"MYSQLJ_VERSION"}.".jar");
+        curl -Oq https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/".$env{"MYSQLJ_VERSION"}."/mysql-connector-j-".$env{"MYSQLJ_VERSION"}.".jar");
     }
 
 }
@@ -638,13 +641,13 @@ sub dealWithDockerService
         # if this fails, it's ok, this script should keep going
         execDockerCMD($app{"local_username"}, "sh -c 'SOLR_MODULES=analysis-extras solr_app/bin/solr start'", 0);
         # init solr's archivesspace core index
-        execDockerCMD($app{"local_username"}, "sleep 5; solr_app/bin/solr create -c archivesspace -d archivesspace", 0);
+        execDockerCMD($app{"local_username"}, "sh -c 'sleep 5; solr_app/bin/solr create -c archivesspace -d archivesspace'", 0);
 
         # best attempt to get the connector jar downloaded into the container. entrypoint.sh also does this, but this is a double effort
         # because it seems to fail sometimes. Gumming up the whole show
         execDockerCMD($app{"local_username"},
         "sh -c 'cd /home/archivesspace/archivesspace/lib && ".
-        "curl -Oq https://repo1.maven.org/maven2/mysql/mysql-connector-j/".$env{"MYSQLJ_VERSION"}."/mysql-connector-j-".$env{"MYSQLJ_VERSION"}.".jar'");
+        "curl -Oq https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/".$env{"MYSQLJ_VERSION"}."/mysql-connector-j-".$env{"MYSQLJ_VERSION"}.".jar'");
 
         promptUser("We are all set. Entrypoint on container is next.");
 
