@@ -53,6 +53,8 @@ package DBhandler;
 		password => shift,
 		port => shift,
 		dbtype => shift,
+		ssl => shift,
+		serverpubkey => shift,
 		conn => ""
 	};
 	setupConnection($self);
