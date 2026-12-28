@@ -68,7 +68,7 @@ our %aspace_solr_version_compatibility = (
     'v4.2' => "9.9.0" # covers all versions of archivesspace starting at this version and higher
 );
 our %solr_download_url = (
-    '8.11.3' => "https://dlcdn.apache.org/lucene/solr/8.11.3/solr-8.11.3.tgz",
+    '8.11.3' => "https://archive.apache.org/dist/lucene/solr/8.11.3/solr-8.11.3.tgz",
     '9.4.1' => "https://archive.apache.org/dist/solr/solr/9.4.1/solr-9.4.1.tgz",
     '9.9.0' => "https://archive.apache.org/dist/solr/solr/9.9.0/solr-9.9.0.tgz"
 );
