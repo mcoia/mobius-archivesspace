@@ -138,5 +138,11 @@
   - name: Building MYSQL local User environment file - password line
     become: true
     lineinfile: 'dest=~/.my.cnf state=present regexp="password" line="password={{mysql_master_password}}"'
+  - name: Building MYSQL local User environment file - mysql_get_server_pubkey line
+    become: true
+    lineinfile: 'dest=~/.my.cnf state=present regexp="mysql_get_server_pubkey" line="mysql_get_server_pubkey={{ mysql_get_server_pubkey }}"'
+  - name: Building MYSQL local User environment file - mysql_ssl line
+    become: true
+    lineinfile: 'dest=~/.my.cnf state=present regexp="mysql_ssl" line="mysql_ssl={{ mysql_ssl }}"'
 
 ...

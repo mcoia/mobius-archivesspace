@@ -70,6 +70,8 @@ package DBhandler;
 	my $pass = $self->{password};
 	my $port = $self->{port};
 	my $dbtype = $self->{dbtype};
+	my $ssl = $self->{ssl};
+    my $serverpubkey = $self->{serverpubkey};
 	if(!$dbtype || ($dbtype ne 'firebird' && $dbtype ne 'mysql') ) # Default to postgres
 	{
 		$conn =  DBI->connect("DBI:Pg:dbname=$dbname;host=$host;port=$port", $login, $pass, { AutoCommit => 1}); #'RaiseError' => 1,post_connect_sql => "SET CLIENT_ENCODING TO 'UTF8'", pg_utf8_strings => 1
@@ -81,7 +83,7 @@ package DBhandler;
     elsif ($dbtype eq 'mysql')
 	{
         my $dbclause = $dbname ? "database=$dbname;" : "";
-		$conn =  DBI->connect("DBI:mysql:$dbclause"."host=$host;port=$port", $login, $pass, { AutoCommit => 1, LongReadLen => 10000000});
+		$conn =  DBI->connect("DBI:mysql:$dbclause"."host=$host;port=$port;mysql_ssl=$ssl;mysql_get_server_pubkey=$serverpubkey", $login, $pass, { AutoCommit => 1, LongReadLen => 10000000});
 	}
 	
 	$self->{conn} = $conn;

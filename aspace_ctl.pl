@@ -941,7 +941,7 @@ sub dealWithAppDatabase
         $query = "FLUSH PRIVILEGES";
         $log->addLogLine($query) if $debug;
         $dbHandlerMaster->update($query);
-        my $dbSetupConnection = new DBhandler(0,$mysql_stuff{'host'},$app{"db_usr"},$app{"db_pass"},$mysql_stuff{'port'}||"3306","mysql");
+        my $dbSetupConnection = new DBhandler(0,$mysql_stuff{'host'},$app{"db_usr"},$app{"db_pass"},$mysql_stuff{'port'}||"3306","mysql",$mysql_stuff{'mysql_ssl'}||"0",$mysql_stuff{'mysql_get_server_pubkey'}||"0");
         $query = "CREATE DATABASE IF NOT EXISTS " . $app{"db"} . " DEFAULT CHARACTER SET UTF8";
         $log->addLogLine($query) if $debug;
         $dbSetupConnection->update($query);
@@ -1509,7 +1509,7 @@ sub createMasterDatabase
     }
 
     # First connect without a database specified and make sure that the database exists
-    $dbHandlerMaster = new DBhandler(0,$mysql_stuff{'host'},$mysql_stuff{'user'},$mysql_stuff{'password'},$mysql_stuff{'port'}||"3306","mysql");
+     $dbHandlerMaster = new DBhandler($master_database,$mysql_stuff{'host'},$mysql_stuff{'user'},$mysql_stuff{'password'},$mysql_stuff{'port'}||"3306","mysql",$mysql_stuff{'mysql_ssl'}||"0",$mysql_stuff{'mysql_get_server_pubkey'}||"0");
 
     $log->addLogLine("DROP DATABASE $master_database") if $drop_master_db;
     $dbHandlerMaster->update("DROP DATABASE $master_database") if $drop_master_db;
@@ -1525,7 +1525,7 @@ sub createMasterDatabase
         $dbHandlerMaster->breakdown();
         $dbHandlerMaster = undef;
         # now connect with the Database name
-        $dbHandlerMaster = new DBhandler($master_database,$mysql_stuff{'host'},$mysql_stuff{'user'},$mysql_stuff{'password'},$mysql_stuff{'port'}||"3306","mysql");
+        $dbHandlerMaster = new DBhandler($master_database,$mysql_stuff{'host'},$mysql_stuff{'user'},$mysql_stuff{'password'},$mysql_stuff{'port'}||"3306","mysql",$mysql_stuff{'mysql_ssl'}||"0",$mysql_stuff{'mysql_get_server_pubkey'}||"0");
 
         ##################
         # TABLES
@@ -1541,7 +1541,7 @@ sub createMasterDatabase
     else
     {
         # now connect with the Database name
-        $dbHandlerMaster = new DBhandler($master_database,$mysql_stuff{'host'},$mysql_stuff{'user'},$mysql_stuff{'password'},$mysql_stuff{'port'}||"3306","mysql");
+        $dbHandlerMaster = new DBhandler($master_database,$mysql_stuff{'host'},$mysql_stuff{'user'},$mysql_stuff{'password'},$mysql_stuff{'port'}||"3306","mysql",$mysql_stuff{'mysql_ssl'}||"0",$mysql_stuff{'mysql_get_server_pubkey'}||"0");
     }
 
     push (@master_db_columns, 'id');
