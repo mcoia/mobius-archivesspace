@@ -85,7 +85,7 @@ package DBhandler;
     elsif ($dbtype eq 'mysql')
 	{
         my $dbclause = $dbname ? "database=$dbname;" : "";
-		$conn =  DBI->connect("DBI:mysql:$dbclause"."host=$host;port=$port;mysql_ssl=$ssl;mysql_get_server_pubkey=$serverpubkey", $login, $pass, { AutoCommit => 1, LongReadLen => 10000000});
+		$conn =  DBI->connect("DBI:mysql:$dbclause"."host=$host;port=$port;mysql_ssl=1;mysql_get_server_pubkey=1", $login, $pass, { AutoCommit => 1, LongReadLen => 10000000});
 	}
 	
 	$self->{conn} = $conn;
